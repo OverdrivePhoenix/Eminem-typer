@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowType - Core Typing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#313030",
+                        "background": "#131313",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#c3f400",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-container": "#474746",
+                        "surface-bright": "#3a3939",
+                        "primary": "#ffffff",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary": "#303030",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e4e2e1",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#313030",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#abd600",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-container-highest": "#353534",
+                        "secondary": "#c8c6c5",
+                        "primary-fixed": "#c3f400",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#556d00",
+                        "on-background": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "tertiary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "inverse-primary": "#506600",
+                        "outline": "#8e9379",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed": "#e4e2e1",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444933",
+                        "on-primary-fixed": "#161e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1100px",
+                        "stack-sm": "8px",
+                        "stack-md": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "typing-area": ["JetBrains Mono"],
+                        "typing-area-mobile": ["JetBrains Mono"],
+                        "display-lg-mobile": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "typing-area": ["32px", { "lineHeight": "1.5", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "typing-area-mobile": ["24px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .caret-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #c3f400; }
+        }
+        .text-glow-error {
+            text-shadow: 0 0 8px rgba(255, 180, 171, 0.4);
+        }
+        .key-active {
+            border-color: #c3f400 !important;
+            color: #c3f400 !important;
+            background-color: rgba(195, 244, 0, 0.15) !important;
+            box-shadow: 0 0 12px rgba(195, 244, 0, 0.4) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<nav class="bg-background dark:bg-background w-full top-0 border-b border-outline-variant dark:border-outline-variant z-50">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-stack-lg">
+<div class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-primary tracking-tighter">
+                FlowType
+            </div>
+<div class="hidden md:flex space-x-8">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 scale-95 transition-transform" href="#">Practice</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container dark:text-on-tertiary-container hover:text-primary transition-colors duration-200" href="#">Learn</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container dark:text-on-tertiary-container hover:text-primary transition-colors duration-200" href="#">Analytics</a>
+</div>
+<div class="flex items-center">
+<button class="text-on-tertiary-container hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="flex-grow flex flex-col items-center justify-center w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-stack-lg">
+<div class="w-full mb-stack-md flex justify-between items-end">
+<div class="flex space-x-8">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase mb-1">wpm</span>
+<span id="wpm-display" class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary-fixed leading-none">0</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase mb-1">acc</span>
+<span id="acc-display" class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary-fixed leading-none">100%</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase mb-1">time</span>
+<span id="time-display" class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-none">15s</span>
+</div>
+</div>
+<div class="w-full relative">
+<div id="progress-bar" class="absolute top-0 left-0 h-[2px] bg-primary-fixed w-[0%] rounded-full shadow-[0_0_8px_#c3f400] transition-all duration-300"></div>
+<div id="focus-area" class="pt-stack-sm pb-stack-sm outline-none w-full cursor-text" tabindex="0">
+<p id="text-passage" class="font-typing-area-mobile md:font-typing-area text-typing-area-mobile md:text-typing-area text-on-tertiary-container whitespace-pre-wrap break-words leading-relaxed select-none">
+</p>
+</div>
+</div>
+<!-- Virtual Keyboard -->
+<div class="w-full max-w-[800px] bg-surface-container-low rounded-lg p-6 border border-outline-variant mt-12 relative mx-auto">
+  <div class="flex flex-col gap-2 w-full">
+    <!-- Top Row -->
+    <div class="flex justify-center gap-2 w-full">
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">Q</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">W</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">E</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">R</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">T</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">Y</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">U</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">I</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">O</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">P</div>
+    </div>
+    <!-- Home Row -->
+    <div class="flex justify-center gap-2 w-full ml-4">
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface">A</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface">S</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface relative">D<div class="absolute bottom-1 w-3 h-[1px] bg-on-surface-variant"></div></div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface relative">F<div class="absolute bottom-1 w-3 h-[1px] bg-primary-fixed"></div></div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">G</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">H</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface relative">J<div class="absolute bottom-1 w-3 h-[1px] bg-primary-fixed"></div></div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface">K</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface">L</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface bg-surface">;</div>
+    </div>
+    <!-- Bottom Row -->
+    <div class="flex justify-center gap-2 w-full ml-10">
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">Z</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">X</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">C</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">V</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">B</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">N</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">M</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">,</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">.</div>
+      <div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">/</div>
+    </div>
+    <!-- Spacebar Row -->
+    <div class="flex justify-center gap-2 w-full mt-2">
+      <div class="w-64 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">SPACE</div>
+    </div>
+  </div>
+</div>
+<div class="mt-stack-lg flex items-center justify-center opacity-50 hover:opacity-100 transition-opacity">
+<button id="restart-btn" class="flex items-center space-x-2 text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">refresh</span>
+<span>Tab + Enter to restart</span>
+</button>
+</div>
+</main>
+<script>
+  const textPassage = "the quick brown fox jumps over the lazy dog and then it runs away into the dark forest without looking back at the scene unfolding behind its path of destruction";
+  const container = document.getElementById('text-passage');
+  const wpmDisplay = document.getElementById('wpm-display');
+  const accDisplay = document.getElementById('acc-display');
+  const timeDisplay = document.getElementById('time-display');
+  const progressBar = document.getElementById('progress-bar');
+  const focusArea = document.getElementById('focus-area');
+  const charSpans = [];
+
+  // Set up physical key mapping to virtual keyboard elements
+  const keyMap = {};
+  document.querySelectorAll('.flex.flex-col.gap-2.w-full div').forEach(div => {
+    let text = (div.innerText || div.textContent).trim().toUpperCase();
+    if (text) {
+      text = text.split('\n')[0].trim();
+      keyMap[text] = div;
+    }
+  });
+
+  keyMap[' '] = keyMap['SPACE'];
+  keyMap[';'] = keyMap[';'];
+  keyMap[','] = keyMap[','];
+  keyMap['.'] = keyMap['.'];
+  keyMap['/'] = keyMap['/'];
+
+  let currIndex = 0;
+  let startTime = null;
+  let errors = 0;
+  let typedChars = 0;
+  let timerInterval = null;
+  let timeRemaining = 15;
+  let testActive = false;
+
+  function initTest() {
+    container.innerHTML = '';
+    charSpans.length = 0;
+    for (let i = 0; i < textPassage.length; i++) {
+      const span = document.createElement('span');
+      span.textContent = textPassage[i];
+      span.className = 'text-on-tertiary-container opacity-50 transition-all duration-150';
+      container.appendChild(span);
+      charSpans.push(span);
+    }
+    currIndex = 0;
+    startTime = null;
+    errors = 0;
+    typedChars = 0;
+    timeRemaining = 15;
+    testActive = true;
+    timeDisplay.textContent = '15s';
+    wpmDisplay.textContent = '0';
+    accDisplay.textContent = '100%';
+    progressBar.style.width = '0%';
+    updateCaret();
+  }
+
+  function updateCaret() {
+    charSpans.forEach((span, idx) => {
+      span.classList.remove('border-l-[3px]', 'border-primary-fixed', '-ml-[3px]', 'pl-[3px]', 'caret-blink', 'bg-white/5', 'rounded-r');
+      if (idx === currIndex) {
+        span.classList.add('border-l-[3px]', 'border-primary-fixed', '-ml-[3px]', 'pl-[3px]', 'caret-blink', 'bg-white/5', 'rounded-r');
+      }
+    });
+    const progress = (currIndex / textPassage.length) * 100;
+    progressBar.style.width = `${progress}%`;
+  }
+
+  function updateMetrics() {
+    if (!startTime) return;
+    const timeElapsed = (Date.now() - startTime) / 1000 / 60; // minutes
+    if (timeElapsed <= 0) return;
+    const wpm = Math.round((typedChars / 5) / timeElapsed);
+    wpmDisplay.textContent = isNaN(wpm) || !isFinite(wpm) ? '0' : wpm;
+
+    const acc = Math.round(((typedChars - errors) / typedChars) * 100);
+    accDisplay.textContent = isNaN(acc) ? '100%' : `${acc}%`;
+  }
+
+  function startTimer() {
+    timeDisplay.textContent = `${timeRemaining}s`;
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      timeDisplay.textContent = `${timeRemaining}s`;
+      updateMetrics();
+      if (timeRemaining <= 0) {
+        endTest();
+      }
+    }, 1000);
+  }
+
+  function endTest() {
+    clearInterval(timerInterval);
+    testActive = false;
+    updateMetrics();
+    timeDisplay.textContent = '0s';
+  }
+
+  window.addEventListener('keydown', (e) => {
+    // 1. Highlight virtual keyboard key
+    let key = e.key.toUpperCase();
+    if (key === ' ') key = 'SPACE';
+    const element = keyMap[key];
+    if (element) {
+      element.classList.add('key-active');
+    }
+
+    // Prevent default browser behavior for space/tab when focused
+    if ((e.key === ' ' || e.key === 'Tab') && document.activeElement === focusArea) {
+      e.preventDefault();
+    }
+
+    // Handle Tab + Enter shortcut to restart
+    if (e.key === 'Enter' && e.altKey) {
+      initTest();
+      return;
+    }
+
+    // 2. Typing logic
+    if (!testActive) return;
+
+    if (e.key.length === 1 && currIndex < textPassage.length) {
+      if (!startTime) {
+        startTime = Date.now();
+        startTimer();
+      }
+
+      const targetChar = textPassage[currIndex];
+      const span = charSpans[currIndex];
+      typedChars++;
+
+      if (e.key === targetChar) {
+        span.className = 'text-primary opacity-80';
+      } else {
+        span.className = 'text-error text-glow-error border-b border-error';
+        errors++;
+      }
+
+      currIndex++;
+      updateCaret();
+      updateMetrics();
+
+      if (currIndex === textPassage.length) {
+        endTest();
+      }
+    }
+
+    if (e.key === 'Backspace' && currIndex > 0) {
+      currIndex--;
+      const span = charSpans[currIndex];
+      span.className = 'text-on-tertiary-container opacity-50';
+      updateCaret();
+      updateMetrics();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    let key = e.key.toUpperCase();
+    if (key === ' ') key = 'SPACE';
+    const element = keyMap[key];
+    if (element) {
+      element.classList.remove('key-active');
+    }
+  });
+
+  document.getElementById('restart-btn').addEventListener('click', initTest);
+  
+  // Auto-focus on load
+  initTest();
+  focusArea.focus();
+</script>
+<footer class="bg-background dark:bg-background w-full bottom-0 border-t border-outline-variant dark:border-outline-variant mt-auto">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter py-stack-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">
+                © 2024 FLOWTYPE. SHARP RIFFS &amp; HIGH WPM.
+            </div>
+<div class="flex space-x-4">
+<button class="font-label-sm text-label-sm uppercase text-on-tertiary-container dark:text-on-tertiary-container hover:bg-secondary-container dark:hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all">Sound</button>
+<button class="font-label-sm text-label-sm uppercase text-on-tertiary-container dark:text-on-tertiary-container hover:bg-secondary-container dark:hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all">Punctuation</button>
+<button class="font-label-sm text-label-sm uppercase text-on-tertiary-container dark:text-on-tertiary-container hover:bg-secondary-container dark:hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all">Numbers</button>
+</div>
+</div>
+</footer>
+</body></html>

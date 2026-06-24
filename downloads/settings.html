@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - FlowType</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#313030",
+                        "background": "#131313",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#c3f400",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-container": "#474746",
+                        "surface-bright": "#3a3939",
+                        "primary": "#ffffff",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary": "#303030",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e4e2e1",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#313030",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#abd600",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-container-highest": "#353534",
+                        "secondary": "#c8c6c5",
+                        "primary-fixed": "#c3f400",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#556d00",
+                        "on-background": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "tertiary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "inverse-primary": "#506600",
+                        "outline": "#8e9379",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed": "#e4e2e1",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444933",
+                        "on-primary-fixed": "#161e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1100px",
+                        "stack-sm": "8px",
+                        "stack-md": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "typing-area": ["JetBrains Mono"],
+                        "typing-area-mobile": ["JetBrains Mono"],
+                        "display-lg-mobile": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "typing-area": ["32px", { "lineHeight": "1.5", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "typing-area-mobile": ["24px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        /* Custom toggle switch styling */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: theme('colors.primary-fixed');
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: theme('colors.primary-fixed');
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: theme('colors.background');
+        }
+        
+        /* Custom radio button styling for Caret Style */
+        .caret-radio:checked + div {
+            border-color: theme('colors.primary-fixed');
+            color: theme('colors.primary-fixed');
+        }
+        
+        /* Theme Selection styling */
+        .theme-btn.active {
+            border-color: theme('colors.primary-fixed');
+            box-shadow: 0 0 0 1px theme('colors.primary-fixed');
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-background">
+<!-- TopNavBar -->
+<header class="bg-background dark:bg-background w-full top-0 border-b border-outline-variant dark:border-outline-variant z-50">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-stack-lg">
+<div class="font-display-lg text-display-lg text-primary dark:text-primary tracking-tighter">
+                FlowType
+            </div>
+<nav class="hidden md:flex space-x-8">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container dark:text-on-tertiary-container hover:text-primary transition-colors duration-200" href="#">Practice</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container dark:text-on-tertiary-container hover:text-primary transition-colors duration-200" href="#">Learn</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container dark:text-on-tertiary-container hover:text-primary transition-colors duration-200" href="#">Analytics</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="text-primary border-b border-primary pb-1 hover:text-primary transition-colors duration-200 active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-tertiary-container dark:text-on-tertiary-container hover:text-primary transition-colors duration-200 active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-start pt-16 pb-stack-lg px-gutter sm:px-0">
+<div class="w-full max-w-3xl">
+<!-- Settings Header -->
+<div class="mb-12">
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary mb-2">Settings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Configure your environment for optimal flow.</p>
+</div>
+<!-- Settings Grid / Sections -->
+<div class="space-y-12">
+<!-- Behavior Section -->
+<section class="border border-outline-variant p-8 bg-[#1A1A1A]">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-8 border-b border-outline-variant pb-2">Behavior</h2>
+<div class="space-y-6">
+<!-- Toggle: Mechanical Sound Effects -->
+<div class="flex items-center justify-between group">
+<div>
+<h3 class="font-body-md text-body-md text-on-surface">Mechanical Sound Effects</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Audio feedback on keystroke.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-background border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out border-[#333333] checked:border-primary-fixed checked:translate-x-full" id="toggle-sound" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-[#333333] cursor-pointer transition-colors duration-200 ease-in-out" for="toggle-sound"></label>
+</div>
+</div>
+<div class="h-px bg-outline-variant w-full opacity-50"></div>
+<!-- Toggle: Focus Mode -->
+<div class="flex items-center justify-between group">
+<div>
+<h3 class="font-body-md text-body-md text-on-surface">Focus Mode</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Auto-hide UI elements while typing.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-background border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out border-[#333333] checked:border-primary-fixed checked:translate-x-full" id="toggle-focus" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-[#333333] cursor-pointer transition-colors duration-200 ease-in-out" for="toggle-focus"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Appearance Section -->
+<section class="border border-outline-variant p-8 bg-[#1A1A1A]">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-8 border-b border-outline-variant pb-2">Appearance</h2>
+<div class="space-y-8">
+<!-- Caret Style -->
+<div>
+<h3 class="font-body-md text-body-md text-on-surface mb-4">Caret Style</h3>
+<div class="grid grid-cols-3 gap-4">
+<label class="relative cursor-pointer group">
+<input checked="" class="caret-radio sr-only" name="caret_style" type="radio" value="line"/>
+<div class="border border-outline-variant p-4 text-center text-on-surface-variant hover:border-primary hover:text-primary transition-colors flex flex-col items-center justify-center h-24">
+<div class="w-[2px] h-6 bg-current mb-2"></div>
+<span class="font-label-sm text-label-sm uppercase">Line</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="caret-radio sr-only" name="caret_style" type="radio" value="block"/>
+<div class="border border-outline-variant p-4 text-center text-on-surface-variant hover:border-primary hover:text-primary transition-colors flex flex-col items-center justify-center h-24">
+<div class="w-3 h-6 bg-current mb-2"></div>
+<span class="font-label-sm text-label-sm uppercase">Block</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="caret-radio sr-only" name="caret_style" type="radio" value="underline"/>
+<div class="border border-outline-variant p-4 text-center text-on-surface-variant hover:border-primary hover:text-primary transition-colors flex flex-col items-center justify-center h-24">
+<div class="w-4 h-[2px] bg-current mt-4 mb-2"></div>
+<span class="font-label-sm text-label-sm uppercase">Underline</span>
+</div>
+</label>
+</div>
+</div>
+<div class="h-px bg-outline-variant w-full opacity-50"></div>
+<!-- Theme Accent Selection -->
+<div>
+<h3 class="font-body-md text-body-md text-on-surface mb-4">Accent Color</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4">Defines the primary focus color for the interface.</p>
+<div class="flex space-x-4">
+<!-- Cyber Lime (Default) -->
+<button aria-label="Cyber Lime Theme" class="theme-btn active w-12 h-12 rounded-full border-2 border-transparent bg-[#c3f400] flex items-center justify-center transition-all focus:outline-none">
+<span class="material-symbols-outlined text-[#131313] text-opacity-100 block">check</span>
+</button>
+<!-- Cyan -->
+<button aria-label="Cyan Theme" class="theme-btn w-12 h-12 rounded-full border-2 border-transparent bg-[#00f4f4] flex items-center justify-center transition-all hover:scale-105 focus:outline-none">
+<span class="material-symbols-outlined text-[#131313] text-opacity-0 hidden">check</span>
+</button>
+<!-- Magenta -->
+<button aria-label="Magenta Theme" class="theme-btn w-12 h-12 rounded-full border-2 border-transparent bg-[#f400c3] flex items-center justify-center transition-all hover:scale-105 focus:outline-none">
+<span class="material-symbols-outlined text-[#131313] text-opacity-0 hidden">check</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="flex justify-end pt-4">
+<button class="border border-outline-variant bg-transparent text-on-surface font-label-sm text-label-sm uppercase px-8 py-4 hover:bg-primary hover:text-background transition-colors duration-200">
+                        Reset to Defaults
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-background dark:bg-background w-full bottom-0 border-t border-outline-variant dark:border-outline-variant mt-auto">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter py-stack-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 FLOWTYPE. SHARP RIFFS &amp; HIGH WPM.
+            </div>
+<div class="flex space-x-4">
+<a class="font-label-sm text-label-sm uppercase text-on-tertiary-container dark:text-on-tertiary-container hover:bg-secondary-container dark:hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all" href="#">Sound</a>
+<a class="font-label-sm text-label-sm uppercase text-on-tertiary-container dark:text-on-tertiary-container hover:bg-secondary-container dark:hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all" href="#">Punctuation</a>
+<a class="font-label-sm text-label-sm uppercase text-on-tertiary-container dark:text-on-tertiary-container hover:bg-secondary-container dark:hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all" href="#">Numbers</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple script to handle theme button selection logic for visual demonstration
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class and hide checkmarks
+                document.querySelectorAll('.theme-btn').forEach(b => {
+                    b.classList.remove('active');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    icon.classList.remove('block', 'text-opacity-100');
+                    icon.classList.add('hidden', 'text-opacity-0');
+                });
+                
+                // Add active class and show checkmark to clicked button
+                this.classList.add('active');
+                const icon = this.querySelector('.material-symbols-outlined');
+                icon.classList.remove('hidden', 'text-opacity-0');
+                icon.classList.add('block', 'text-opacity-100');
+            });
+        });
+    </script>
+</body></html>

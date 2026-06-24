@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowType - Analytics</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom scrollbar for minimalist look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534; /* surface-variant */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #474746; /* secondary-container */
+        }
+    </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#313030",
+                        "background": "#131313",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#c3f400",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-container": "#474746",
+                        "surface-bright": "#3a3939",
+                        "primary": "#ffffff",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary": "#303030",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e4e2e1",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#313030",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#abd600",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-container-highest": "#353534",
+                        "secondary": "#c8c6c5",
+                        "primary-fixed": "#c3f400",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#556d00",
+                        "on-background": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "tertiary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "inverse-primary": "#506600",
+                        "outline": "#8e9379",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed": "#e4e2e1",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444933",
+                        "on-primary-fixed": "#161e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1100px",
+                        "stack-sm": "8px",
+                        "stack-md": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "typing-area": ["JetBrains Mono"],
+                        "typing-area-mobile": ["JetBrains Mono"],
+                        "display-lg-mobile": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "typing-area": ["32px", { "lineHeight": "1.5", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "typing-area-mobile": ["24px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="w-full top-0 bg-background border-b border-outline-variant z-50">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-stack-lg">
+<div class="font-display-lg text-display-lg text-primary tracking-tighter">FlowType</div>
+<div class="hidden md:flex gap-8 font-label-sm text-label-sm uppercase tracking-widest items-center">
+<a class="text-on-tertiary-container hover:text-primary transition-colors duration-200" href="#">Practice</a>
+<a class="text-on-tertiary-container hover:text-primary transition-colors duration-200" href="#">Learn</a>
+<!-- Active State Logic Applied Here -->
+<a class="text-primary border-b border-primary pb-1 hover:text-primary transition-colors duration-200 Active: scale-95 transition-transform" href="#">Analytics</a>
+</div>
+<div class="flex items-center gap-4 text-on-tertiary-container">
+<button class="hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-stack-lg flex flex-col gap-stack-lg">
+<!-- Header -->
+<header class="flex flex-col gap-stack-sm">
+<h1 class="font-display-lg text-display-lg text-primary">Performance Core</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Global telemetry & session analysis</p>
+</header>
+<!-- Metrics Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-high border border-surface-variant rounded flex flex-col p-6 gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Personal Best</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary">142</span>
+<span class="font-label-sm text-label-sm text-primary-fixed">WPM</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-high border border-surface-variant rounded flex flex-col p-6 gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Average Speed (30 Sessions)</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary">118</span>
+<span class="font-label-sm text-label-sm text-primary-fixed">WPM</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-high border border-surface-variant rounded flex flex-col p-6 gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Words Typed</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary">84.2k</span>
+</div>
+</div>
+</section>
+<!-- Large Chart Area -->
+<section class="bg-surface-container-high border border-surface-variant rounded p-gutter flex flex-col gap-stack-md h-[400px]">
+<div class="flex justify-between items-center">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">WPM Velocity Trend</h2>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary-fixed"></span>
+<span class="text-on-surface">Recent Peak</span>
+</div>
+</div>
+<div class="relative w-full flex-grow border-b border-surface-variant">
+<!-- SVG Chart -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 300">
+<!-- Ghost Fill -->
+<path class="text-primary opacity-[0.03]" d="M0,280 L0,200 C100,180 200,220 300,150 C400,80 500,120 600,100 C700,80 800,160 900,60 C950,10 1000,40 1000,40 L1000,280 Z" fill="currentColor"></path>
+<!-- Trend Line -->
+<path class="text-primary-fixed" d="M0,200 C100,180 200,220 300,150 C400,80 500,120 600,100 C700,80 800,160 900,60 C950,10 1000,40 1000,40" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Peak Node -->
+<circle class="text-primary" cx="1000" cy="40" fill="currentColor" r="4"></circle>
+</svg>
+<!-- Overlay Y-Axis labels (minimalist) -->
+<div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between py-2 text-on-surface-variant font-label-sm text-label-sm pointer-events-none opacity-50">
+<span>150</span>
+<span>100</span>
+<span>50</span>
+</div>
+</div>
+</section>
+<!-- Keyboard Heatmap Area -->
+<section class="bg-surface-container-high border border-surface-variant rounded p-gutter flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Key Action Velocity (Heatmap)</h2>
+<div class="flex gap-4 font-label-sm text-label-sm">
+<div class="flex items-center gap-2"><span class="w-3 h-3 border border-surface-variant bg-surface-container-lowest block"></span> <span class="text-on-surface-variant">Unused</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-primary-fixed block"></span> <span class="text-on-surface-variant">Fastest</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-error block"></span> <span class="text-on-surface-variant">Error Prone</span></div>
+</div>
+</div>
+<!-- Conceptual Keyboard Layout -->
+<div class="flex flex-col gap-1 mx-auto w-full max-w-[800px] mt-4">
+<!-- Row 1 -->
+<div class="flex gap-1 justify-center">
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">~</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">1</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">2</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">3</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">4</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">5</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">6</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">7</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">8</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">9</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">0</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">-</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">=</div>
+<div class="w-16 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">DEL</div>
+</div>
+<!-- Row 2 -->
+<div class="flex gap-1 justify-center pl-4">
+<div class="w-12 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">TAB</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">Q</div>
+<div class="w-10 h-10 border border-surface-variant bg-error flex items-center justify-center font-label-sm text-label-sm text-on-error">W</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">E</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">R</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">T</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">Y</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">U</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">I</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">O</div>
+<div class="w-10 h-10 border border-surface-variant bg-error flex items-center justify-center font-label-sm text-label-sm text-on-error">P</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">[</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">]</div>
+<div class="w-12 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">\</div>
+</div>
+<!-- Row 3 -->
+<div class="flex gap-1 justify-center pl-8">
+<div class="w-14 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">CAPS</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">A</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">S</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">D</div>
+<div class="w-10 h-10 border border-surface-variant bg-error flex items-center justify-center font-label-sm text-label-sm text-on-error">F</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">G</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">H</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">J</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">K</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">L</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">;</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">'</div>
+<div class="w-20 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">ENTER</div>
+</div>
+<!-- Row 4 -->
+<div class="flex gap-1 justify-center pl-12">
+<div class="w-20 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">SHIFT</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">Z</div>
+<div class="w-10 h-10 border border-surface-variant bg-error flex items-center justify-center font-label-sm text-label-sm text-on-error">X</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">C</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">V</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">B</div>
+<div class="w-10 h-10 bg-primary-fixed flex items-center justify-center font-label-sm text-label-sm text-on-primary-fixed">N</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-low flex items-center justify-center font-label-sm text-label-sm text-on-surface">M</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">,</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">.</div>
+<div class="w-10 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">/</div>
+<div class="w-24 h-10 border border-surface-variant bg-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">SHIFT</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-background border-t border-outline-variant mt-auto">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter py-stack-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant">© 2024 FLOWTYPE. SHARP RIFFS & HIGH WPM.</div>
+<div class="flex gap-4 font-label-sm text-label-sm uppercase">
+<a class="text-on-tertiary-container hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all" href="#">Sound</a>
+<a class="text-on-tertiary-container hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all" href="#">Punctuation</a>
+<a class="text-on-tertiary-container hover:bg-secondary-container rounded-sm px-2 py-1 cursor-pointer transition-all" href="#">Numbers</a>
+</div>
+</div>
+</footer>
+</body></html>

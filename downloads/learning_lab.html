@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowType - Lesson: Home Row</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "inverse-on-surface": "#313030",
+                            "background": "#131313",
+                            "on-secondary-fixed": "#1c1b1b",
+                            "error": "#ffb4ab",
+                            "on-secondary-fixed-variant": "#474746",
+                            "surface-container-high": "#2a2a2a",
+                            "primary-container": "#c3f400",
+                            "on-tertiary-fixed": "#1b1c1c",
+                            "secondary-container": "#474746",
+                            "surface-bright": "#3a3939",
+                            "primary": "#ffffff",
+                            "surface-dim": "#131313",
+                            "secondary-fixed": "#e5e2e1",
+                            "on-tertiary": "#303030",
+                            "on-error": "#690005",
+                            "tertiary-container": "#e4e2e1",
+                            "on-surface-variant": "#c4c9ac",
+                            "on-surface": "#e5e2e1",
+                            "on-secondary": "#313030",
+                            "on-tertiary-container": "#656464",
+                            "surface-container-low": "#1c1b1b",
+                            "surface-tint": "#abd600",
+                            "on-secondary-container": "#b7b5b4",
+                            "surface-container-highest": "#353534",
+                            "secondary": "#c8c6c5",
+                            "primary-fixed": "#c3f400",
+                            "inverse-surface": "#e5e2e1",
+                            "surface-container-lowest": "#0e0e0e",
+                            "secondary-fixed-dim": "#c8c6c5",
+                            "on-primary-container": "#556d00",
+                            "on-background": "#e5e2e1",
+                            "surface-variant": "#353534",
+                            "tertiary": "#ffffff",
+                            "primary-fixed-dim": "#abd600",
+                            "on-error-container": "#ffdad6",
+                            "surface": "#131313",
+                            "on-primary": "#283500",
+                            "surface-container": "#201f1f",
+                            "on-tertiary-fixed-variant": "#474747",
+                            "inverse-primary": "#506600",
+                            "outline": "#8e9379",
+                            "tertiary-fixed-dim": "#c8c6c6",
+                            "on-primary-fixed-variant": "#3c4d00",
+                            "tertiary-fixed": "#e4e2e1",
+                            "error-container": "#93000a",
+                            "outline-variant": "#444933",
+                            "on-primary-fixed": "#161e00"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "stack-lg": "64px",
+                            "gutter": "24px",
+                            "margin-mobile": "16px",
+                            "container-max": "1100px",
+                            "stack-sm": "8px",
+                            "stack-md": "24px",
+                            "unit": "4px"
+                    },
+                    "fontFamily": {
+                            "label-sm": [
+                                    "JetBrains Mono"
+                            ],
+                            "typing-area": [
+                                    "JetBrains Mono"
+                            ],
+                            "typing-area-mobile": [
+                                    "JetBrains Mono"
+                            ],
+                            "display-lg-mobile": [
+                                    "JetBrains Mono"
+                            ],
+                            "display-lg": [
+                                    "JetBrains Mono"
+                            ],
+                            "body-md": [
+                                    "JetBrains Mono"
+                            ]
+                    },
+                    "fontSize": {
+                            "label-sm": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "1",
+                                            "letterSpacing": "0.1em",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "typing-area": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "1.5",
+                                            "letterSpacing": "0.05em",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "typing-area-mobile": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "1.5",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "display-lg-mobile": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "1.2",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "display-lg": [
+                                    "48px",
+                                    {
+                                            "lineHeight": "1.2",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "body-md": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "1.6",
+                                            "fontWeight": "400"
+                                    }
+                            ]
+                    }
+            },
+                },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.primary');
+        }
+        
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .key-active {
+            border-color: #c3f400 !important;
+            color: #c3f400 !important;
+            background-color: rgba(195, 244, 0, 0.15) !important;
+            box-shadow: 0 0 12px rgba(195, 244, 0, 0.4) !important;
+        }
+        
+        .key-target {
+            border-color: #c3f400 !important;
+            box-shadow: 0 0 10px rgba(195, 244, 0, 0.5) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md overflow-hidden antialiased">
+<!-- Top Navigation Area - Suppressed for lesson focus, but keeping minimal header -->
+<header class="w-full top-0 border-b border-outline-variant bg-background z-50">
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-surface-container-high">
+<div class="h-full bg-primary-fixed w-[45%] transition-all duration-500"></div>
+</div>
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-[64px]">
+<div class="flex items-center gap-4">
+<button aria-label="Close Lesson" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded hover:bg-surface-container-high">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Lesson 1.1</span>
+<span class="font-body-md text-primary">The Home Row: ASDF JKL;</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Accuracy</span>
+<span class="font-body-md text-primary">98%</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">WPM</span>
+<span class="font-body-md text-primary">42</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col justify-center items-center px-gutter w-full max-w-container-max mx-auto py-stack-lg relative">
+<!-- Finger Guide Indicator (Minimal) -->
+<div class="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 text-on-surface-variant opacity-80">
+<span class="material-symbols-outlined text-sm">front_hand</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Use left pinky finger</span>
+</div>
+<!-- Typing Area -->
+<div class="w-full max-w-[800px] mb-stack-lg relative">
+<!-- Ghost Text (Target) -->
+<div class="font-typing-area-mobile md:font-typing-area text-typing-area-mobile md:text-typing-area text-surface-variant absolute top-0 left-0 w-full pointer-events-none select-none">
+                asdf jkl; asdf jkl;
+            </div>
+<!-- Active Text (User Input) -->
+<div class="font-typing-area-mobile md:font-typing-area text-typing-area-mobile md:text-typing-area text-primary relative z-10 flex">
+<span class="text-on-surface-variant">asdf j</span><span class="relative">k<span class="absolute right-0 top-0 bottom-0 w-[2px] bg-primary-fixed cursor-blink translate-x-[1px]"></span></span><span class="opacity-0">l; asdf jkl;</span>
+</div>
+<!-- Error Indicator Example (Hidden by default, shown for structure) -->
+<!-- <div class="absolute bottom-[-10px] left-[150px] w-[20px] h-[2px] bg-error"></div> -->
+</div>
+<!-- Virtual Keyboard -->
+<div class="w-full max-w-[800px] bg-surface-container-low rounded-lg p-6 border border-outline-variant relative">
+<!-- Keyboard Rows -->
+<div class="flex flex-col gap-2 w-full">
+<!-- Top Row -->
+<div class="flex justify-center gap-2 w-full">
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">Q</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">W</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">E</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">R</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">T</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">Y</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">U</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">I</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">O</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">P</div>
+</div>
+<!-- Home Row -->
+<div class="flex justify-center gap-2 w-full ml-4">
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-primary bg-surface-container-high">A</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-primary bg-surface-container-high">S</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-primary bg-surface-container-high relative">
+                        D
+                        <div class="absolute bottom-1 w-3 h-[1px] bg-on-surface-variant"></div>
+</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-primary bg-surface-container-high relative">
+                        F
+                        <div class="absolute bottom-1 w-3 h-[1px] bg-primary-fixed"></div>
+</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">G</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">H</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-primary bg-surface-container-high relative">
+                        J
+                        <div class="absolute bottom-1 w-3 h-[1px] bg-primary-fixed"></div>
+</div>
+<!-- Target Key Highlighted -->
+<div class="w-10 h-10 border rounded flex items-center justify-center font-label-sm text-label-sm key-target key-active relative">
+                        K
+                        <div class="absolute bottom-1 w-3 h-[1px] bg-primary-fixed"></div>
+</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-primary bg-surface-container-high">L</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-primary bg-surface-container-high">;</div>
+</div>
+<!-- Bottom Row -->
+<div class="flex justify-center gap-2 w-full ml-10">
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">Z</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">X</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">C</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">V</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">B</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">N</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">M</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">,</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">.</div>
+<div class="w-10 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">/</div>
+</div>
+<!-- Spacebar Row -->
+<div class="flex justify-center gap-2 w-full mt-2">
+<div class="w-64 h-10 border border-outline-variant rounded flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant bg-surface">SPACE</div>
+</div>
+</div>
+</div>
+<!-- Instructional Overlay (Optional/Contextual) -->
+<div class="mt-8 text-center max-w-md">
+<p class="font-body-md text-on-surface-variant">Keep your fingers on the home row keys. Return to them after striking any other key.</p>
+</div>
+</main>
+<script>
+  // Set up physical key mapping to virtual keyboard elements
+  const keyMap = {};
+  document.querySelectorAll('.flex.flex-col.gap-2.w-full div').forEach(div => {
+    let text = (div.innerText || div.textContent).trim().toUpperCase();
+    if (text) {
+      // Get the first character/word (handles "J\n_" and "F\n_")
+      text = text.split('\n')[0].trim();
+      keyMap[text] = div;
+    }
+  });
+
+  // Map special punctuation and spaces
+  keyMap[' '] = keyMap['SPACE'];
+  keyMap[';'] = keyMap[';'];
+  keyMap[','] = keyMap[','];
+  keyMap['.'] = keyMap['.'];
+  keyMap['/'] = keyMap['/'];
+
+  window.addEventListener('keydown', (e) => {
+    let key = e.key.toUpperCase();
+    if (key === ' ') key = 'SPACE';
+    const element = keyMap[key];
+    if (element) {
+      element.classList.add('key-active');
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    let key = e.key.toUpperCase();
+    if (key === ' ') key = 'SPACE';
+    const element = keyMap[key];
+    if (element) {
+      element.classList.remove('key-active');
+    }
+  });
+</script>
+</body></html>
