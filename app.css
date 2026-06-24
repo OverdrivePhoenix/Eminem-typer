@@ -1,0 +1,286 @@
+/* Custom Fonts & Material Icons */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+:root {
+    --color-background: #131313;
+    --color-surface-dim: #131313;
+    --color-surface-container: #201f1f;
+    --color-surface-container-high: #2a2a2a;
+    --color-surface-container-low: #1c1b1b;
+    --color-surface-variant: #353534;
+    --color-primary: #ffffff;
+    --color-primary-fixed: #c3f400;
+    --color-primary-glow: rgba(195, 244, 0, 0.4);
+    --color-secondary: #c8c6c5;
+    --color-cyan-glow: rgba(0, 238, 252, 0.4);
+    --color-on-surface-variant: #c4c9ac;
+    --color-on-tertiary-container: #656464;
+    --color-error: #ffb4ab;
+    --color-error-glow: rgba(255, 70, 70, 0.4);
+    --color-outline-variant: #444933;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    min-height: 100vh;
+    display: flex;
+    flex-col: column;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), 
+                      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: radial-gradient(circle at 50% -20%, #1c2b33 0%, #131313 60%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Scrollbar Style */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-surface-variant);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-on-surface-variant);
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 32px rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.glass-panel:hover {
+    border-color: rgba(195, 244, 0, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 40px rgba(195, 244, 0, 0.05);
+}
+
+/* Tab Navigation */
+.nav-tab {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-on-surface-variant);
+    padding: 6px 12px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.nav-tab:hover {
+    color: var(--color-primary);
+}
+.nav-tab.active {
+    color: var(--color-primary-fixed);
+    border-bottom-color: var(--color-primary-fixed);
+    text-shadow: 0 0 8px rgba(195, 244, 0, 0.3);
+}
+
+/* Caret blinking */
+.caret-blink {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--color-primary-fixed);
+    margin-left: -3px;
+    padding-left: 3px;
+    animation: blink 1s step-end infinite;
+    box-shadow: -4px 0 12px -2px var(--color-primary-glow);
+}
+@keyframes blink {
+    0%, 100% { border-color: transparent; box-shadow: none; }
+    50% { border-color: var(--color-primary-fixed); box-shadow: -4px 0 12px -2px var(--color-primary-glow); }
+}
+
+/* Text Colors */
+.text-untyped {
+    color: var(--color-on-tertiary-container);
+    opacity: 0.5;
+}
+.text-correct {
+    color: var(--color-primary);
+    opacity: 0.9;
+}
+.text-glow-error {
+    color: var(--color-error) !important;
+    text-shadow: 0 0 8px var(--color-error-glow);
+    border-bottom: 1px solid var(--color-error);
+    opacity: 1;
+}
+
+/* Keyboard Styling */
+.keyboard-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 24px auto 0;
+    padding: 20px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.keycap {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-outline-variant);
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+    user-select: none;
+    position: relative;
+}
+
+.keycap.key-active {
+    border-color: var(--color-primary-fixed) !important;
+    color: var(--color-primary-fixed) !important;
+    background-color: rgba(195, 244, 0, 0.12) !important;
+    box-shadow: 0 0 12px var(--color-primary-glow) !important;
+    transform: translateY(1px);
+}
+
+/* Lesson target key helper state */
+.keycap.key-target {
+    border-color: var(--color-primary-fixed) !important;
+    box-shadow: 0 0 10px var(--color-primary-glow) !important;
+    color: var(--color-primary) !important;
+    animation: target-pulse 1.5s infinite alternate;
+}
+@keyframes target-pulse {
+    0% { transform: scale(1); border-color: rgba(195,244,0,0.5); }
+    100% { transform: scale(1.05); border-color: var(--color-primary-fixed); box-shadow: 0 0 15px var(--color-primary-glow); }
+}
+
+.keycap.key-finger-left {
+    border-left: 2px solid #00eefc;
+}
+.keycap.key-finger-right {
+    border-right: 2px solid #00eefc;
+}
+
+/* Specific Keycaps Sizes */
+.key-width-tab { width: 54px; }
+.key-width-caps { width: 62px; }
+.key-width-enter { width: 80px; }
+.key-width-shift-l { width: 86px; }
+.key-width-shift-r { width: 104px; }
+.key-width-space { width: 280px; }
+
+/* Views switching */
+.view-panel {
+    display: none;
+    width: 100%;
+}
+.view-panel.active {
+    display: block;
+}
+
+/* Custom Buttons */
+.btn-primary {
+    border: 1px solid var(--color-primary-fixed);
+    color: var(--color-primary-fixed);
+    background: transparent;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-fixed);
+    color: var(--color-background);
+    box-shadow: 0 0 16px var(--color-primary-glow);
+}
+.btn-secondary {
+    border: 1px solid var(--color-surface-variant);
+    color: var(--color-on-surface-variant);
+    background: transparent;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* Heatmap scale keys */
+.key-heat-0 { background-color: var(--color-surface-container-low); }
+.key-heat-1 { background-color: rgba(0, 238, 252, 0.15); border-color: rgba(0, 238, 252, 0.3); color: #00eefc; }
+.key-heat-2 { background-color: rgba(0, 238, 252, 0.3); border-color: rgba(0, 238, 252, 0.5); color: #00eefc; }
+.key-heat-3 { background-color: rgba(195, 244, 0, 0.2); border-color: rgba(195, 244, 0, 0.4); color: #c3f400; }
+.key-heat-error { background-color: rgba(255, 70, 70, 0.2); border-color: rgba(255, 70, 70, 0.4); color: #ffb4ab; }
+
+/* Lesson card layout */
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+.lesson-card {
+    cursor: pointer;
+    border: 1px solid var(--color-outline-variant);
+    padding: 20px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.01);
+    transition: all 0.2s ease;
+}
+.lesson-card:hover {
+    border-color: var(--color-primary-fixed);
+    background-color: rgba(195, 244, 0, 0.02);
+}
+.lesson-card.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: #222;
+}
+.lesson-card.locked:hover {
+    border-color: #222;
+    background-color: transparent;
+}

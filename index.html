@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FlowType - Kinetic Precision Typing Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;300;400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Custom Style Overrides -->
+    <link href="app.css" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#131313",
+                        "surface-dim": "#131313",
+                        "surface-container": "#201f1f",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        primary: "#ffffff",
+                        "primary-fixed": "#c3f400",
+                        secondary: "#c8c6c5",
+                        error: "#ffb4ab",
+                        "outline-variant": "#444933",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-tertiary-container": "#656464"
+                    },
+                    fontFamily: {
+                        mono: ["'JetBrains Mono'", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-primary font-mono min-h-screen flex flex-col overflow-x-hidden antialiased">
+
+    <!-- Top Navigation Header -->
+    <header class="w-full border-b border-outline-variant bg-[#131313]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex justify-between items-center max-w-[1100px] mx-auto px-6 h-16">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary-fixed text-2xl font-bold animate-pulse">terminal</span>
+                <span class="font-bold text-xl text-white tracking-wider">FLOWTYPE</span>
+                <span class="text-xs bg-[#c3f400]/10 text-primary-fixed border border-[#c3f400]/20 px-2 py-0.5 rounded uppercase tracking-widest">v1.0</span>
+            </div>
+            <div class="flex gap-4">
+                <button class="nav-tab active" data-tab="arena">Arena</button>
+                <button class="nav-tab" data-tab="learn">Learn</button>
+                <button class="nav-tab" data-tab="analytics">Analytics</button>
+                <button class="nav-tab" data-tab="settings">Settings</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-grow flex flex-col justify-center w-full max-w-[1100px] mx-auto px-6 py-8">
+
+        <!-- 1. PRACTICE ARENA VIEW -->
+        <section id="arena-view" class="view-panel active">
+            <div class="flex flex-col gap-6">
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel p-6 flex flex-col justify-between">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">wpm</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="arena-wpm-display" class="text-5xl font-bold text-primary-fixed leading-none">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-6 flex flex-col justify-between">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">acc</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="arena-acc-display" class="text-5xl font-bold text-primary-fixed leading-none">100%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-6 flex flex-col justify-between">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">time</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="arena-time-display" class="text-5xl font-bold text-white leading-none">15s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Passage Area -->
+                <div class="glass-panel p-8 relative flex flex-col gap-4">
+                    <div class="w-full h-0.5 bg-surface-container-high rounded overflow-hidden">
+                        <div id="arena-progress-bar" class="h-full bg-primary-fixed w-0 transition-all duration-300 shadow-[0_0_8px_#c3f400]"></div>
+                    </div>
+                    <div id="arena-focus-area" class="outline-none py-4 cursor-text min-h-[140px]" tabindex="0">
+                        <p id="arena-text-passage" class="text-2xl font-normal leading-relaxed text-on-tertiary-container break-words select-none whitespace-pre-wrap"></p>
+                    </div>
+                    <div class="text-center text-xs text-on-surface-variant/40 mt-2">
+                        Click passage above to focus keyboard input and begin typing
+                    </div>
+                </div>
+
+                <!-- Virtual Keyboard -->
+                <div id="arena-keyboard" class="keyboard-container glass-panel">
+                    <!-- Numbers Row -->
+                    <div class="keyboard-row">
+                        <div class="keycap">1</div>
+                        <div class="keycap">2</div>
+                        <div class="keycap">3</div>
+                        <div class="keycap">4</div>
+                        <div class="keycap">5</div>
+                        <div class="keycap">6</div>
+                        <div class="keycap">7</div>
+                        <div class="keycap">8</div>
+                        <div class="keycap">9</div>
+                        <div class="keycap">0</div>
+                    </div>
+                    <!-- Top Row -->
+                    <div class="keyboard-row">
+                        <div class="keycap">Q</div>
+                        <div class="keycap">W</div>
+                        <div class="keycap">E</div>
+                        <div class="keycap">R</div>
+                        <div class="keycap">T</div>
+                        <div class="keycap">Y</div>
+                        <div class="keycap">U</div>
+                        <div class="keycap">I</div>
+                        <div class="keycap">O</div>
+                        <div class="keycap">P</div>
+                    </div>
+                    <!-- Home Row -->
+                    <div class="keyboard-row">
+                        <div class="keycap">A</div>
+                        <div class="keycap">S</div>
+                        <div class="keycap">D</div>
+                        <div class="keycap">F</div>
+                        <div class="keycap">G</div>
+                        <div class="keycap">H</div>
+                        <div class="keycap">J</div>
+                        <div class="keycap">K</div>
+                        <div class="keycap">L</div>
+                        <div class="keycap">;</div>
+                    </div>
+                    <!-- Bottom Row -->
+                    <div class="keyboard-row">
+                        <div class="keycap">Z</div>
+                        <div class="keycap">X</div>
+                        <div class="keycap">C</div>
+                        <div class="keycap">V</div>
+                        <div class="keycap">B</div>
+                        <div class="keycap">N</div>
+                        <div class="keycap">M</div>
+                        <div class="keycap">,</div>
+                        <div class="keycap">.</div>
+                        <div class="keycap">/</div>
+                    </div>
+                    <!-- Spacebar -->
+                    <div class="keyboard-row">
+                        <div class="keycap key-width-space">SPACE</div>
+                    </div>
+                </div>
+
+                <!-- Bottom Reset Action -->
+                <div class="flex justify-center mt-4">
+                    <button id="arena-restart-btn" class="btn-primary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">refresh</span>
+                        <span>Restart Practice</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LEARNING LAB VIEW -->
+        <section id="learn-view" class="view-panel">
+            <div class="flex flex-col gap-6">
+                <!-- Curriculum Header -->
+                <div class="glass-panel p-6 flex flex-col gap-2">
+                    <h2 class="text-xl font-bold text-white uppercase tracking-wider">Learning Curriculum</h2>
+                    <p class="text-xs text-on-surface-variant font-light">Stateful row-by-row touch typing training. Accuracy &gt;= 95% unlocks the next row level.</p>
+                </div>
+
+                <!-- Lesson Grid Selector -->
+                <div id="lesson-grid" class="lesson-grid">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+
+                <!-- Interactive Lesson Area -->
+                <div id="active-lesson-area" class="hidden flex flex-col gap-6">
+                    <!-- Lesson Status Bar -->
+                    <div class="glass-panel p-6 flex justify-between items-center">
+                        <div class="flex items-center gap-4">
+                            <button id="lesson-close-btn" class="btn-secondary p-2 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-lg leading-none">close</span>
+                            </button>
+                            <div class="flex flex-col">
+                                <span id="lesson-active-title" class="text-lg font-bold text-white">Lesson Title</span>
+                                <span class="text-xs text-on-surface-variant uppercase tracking-widest">Progressive Training</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <div class="flex flex-col items-end">
+                                <span class="text-xs text-on-surface-variant uppercase tracking-widest">wpm</span>
+                                <span id="lesson-wpm-display" class="text-xl font-bold text-primary-fixed">0</span>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-xs text-on-surface-variant uppercase tracking-widest">accuracy</span>
+                                <span id="lesson-acc-display" class="text-xl font-bold text-primary-fixed">100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Hand Placement Finger Guide Indicator -->
+                    <div class="flex justify-center">
+                        <div id="lesson-finger-guide" class="glass-panel px-6 py-3 flex items-center gap-2 text-primary-fixed text-sm font-semibold tracking-wider uppercase animate-pulse border border-[#c3f400]/20">
+                            <span class="material-symbols-outlined text-sm">front_hand</span>
+                            <span>Position hands on Home Row</span>
+                        </div>
+                    </div>
+
+                    <!-- Lesson Text Passage -->
+                    <div class="glass-panel p-8 relative flex flex-col gap-4">
+                        <div class="w-full h-0.5 bg-surface-container-high rounded overflow-hidden">
+                            <div id="lesson-progress-bar" class="h-full bg-primary-fixed w-0 transition-all duration-300 shadow-[0_0_8px_#c3f400]"></div>
+                        </div>
+                        <div class="py-4 min-h-[140px] cursor-text">
+                            <p id="lesson-text-passage" class="text-2xl font-normal leading-relaxed text-on-tertiary-container break-words select-none whitespace-pre-wrap"></p>
+                        </div>
+                    </div>
+
+                    <!-- Learn Virtual Keyboard -->
+                    <div id="learn-keyboard" class="keyboard-container glass-panel">
+                        <!-- Numbers Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">1</div>
+                            <div class="keycap">2</div>
+                            <div class="keycap">3</div>
+                            <div class="keycap">4</div>
+                            <div class="keycap">5</div>
+                            <div class="keycap">6</div>
+                            <div class="keycap">7</div>
+                            <div class="keycap">8</div>
+                            <div class="keycap">9</div>
+                            <div class="keycap">0</div>
+                        </div>
+                        <!-- Top Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">Q</div>
+                            <div class="keycap">W</div>
+                            <div class="keycap">E</div>
+                            <div class="keycap">R</div>
+                            <div class="keycap">T</div>
+                            <div class="keycap">Y</div>
+                            <div class="keycap">U</div>
+                            <div class="keycap">I</div>
+                            <div class="keycap">O</div>
+                            <div class="keycap">P</div>
+                        </div>
+                        <!-- Home Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">A</div>
+                            <div class="keycap">S</div>
+                            <div class="keycap">D</div>
+                            <div class="keycap">F</div>
+                            <div class="keycap">G</div>
+                            <div class="keycap">H</div>
+                            <div class="keycap">J</div>
+                            <div class="keycap">K</div>
+                            <div class="keycap">L</div>
+                            <div class="keycap">;</div>
+                        </div>
+                        <!-- Bottom Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">Z</div>
+                            <div class="keycap">X</div>
+                            <div class="keycap">C</div>
+                            <div class="keycap">V</div>
+                            <div class="keycap">B</div>
+                            <div class="keycap">N</div>
+                            <div class="keycap">M</div>
+                            <div class="keycap">,</div>
+                            <div class="keycap">.</div>
+                            <div class="keycap">/</div>
+                        </div>
+                        <!-- Spacebar -->
+                        <div class="keyboard-row">
+                            <div class="keycap key-width-space">SPACE</div>
+                        </div>
+                    </div>
+
+                    <!-- Lesson End Dialog Overlay -->
+                    <div id="lesson-overlay" class="hidden glass-panel p-8 flex flex-col items-center justify-center text-center gap-4 border border-[#c3f400]/30 bg-[#131313]/95 z-50">
+                        <h3 id="lesson-overlay-title" class="text-2xl font-bold text-primary-fixed">Lesson Complete!</h3>
+                        <p id="lesson-overlay-stats" class="text-on-surface-variant font-mono">WPM: 0 | Accuracy: 100%</p>
+                        <div id="lesson-overlay-action"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PERFORMANCE CORE (ANALYTICS) VIEW -->
+        <section id="analytics-view" class="view-panel">
+            <div class="flex flex-col gap-6">
+                <!-- Header -->
+                <div class="glass-panel p-6 flex flex-col gap-2">
+                    <h2 class="text-xl font-bold text-white uppercase tracking-wider">Performance Telemetry</h2>
+                    <p class="text-xs text-on-surface-variant font-light">Global typing diagnostics and key error heatmap analytics.</p>
+                </div>
+
+                <!-- Metrics Row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel p-6 flex flex-col justify-between">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">Personal Best</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="pb-wpm" class="text-5xl font-bold text-primary-fixed leading-none">0</span>
+                            <span class="text-xs text-on-surface-variant uppercase">WPM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-6 flex flex-col justify-between">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">Average Speed</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="avg-wpm" class="text-5xl font-bold text-primary-fixed leading-none">0</span>
+                            <span class="text-xs text-on-surface-variant uppercase">WPM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-6 flex flex-col justify-between">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">Total Words Typed</span>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span id="total-words" class="text-5xl font-bold text-white leading-none">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sparkline Line Graph -->
+                <div class="glass-panel p-6 flex flex-col gap-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">WPM Velocity Trend</span>
+                        <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                            <span class="w-2 h-2 rounded-full bg-primary-fixed"></span>
+                            <span>Progress Sessions</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-[280px] border-b border-surface-variant relative">
+                        <svg id="sparkline-svg" class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 280">
+                            <!-- Injected line graph -->
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Heatmap Keyboard -->
+                <div class="glass-panel p-6 flex flex-col gap-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-on-surface-variant uppercase tracking-widest">Key Heatmap & Errors</span>
+                        <div class="flex gap-4 text-xs font-mono text-on-surface-variant">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[#1c1b1b] border border-outline-variant block rounded-sm"></span> <span>Unused</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[rgba(0,238,252,0.15)] block rounded-sm"></span> <span>Normal</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[rgba(195,244,0,0.2)] block rounded-sm"></span> <span>Frequent</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[rgba(255,70,70,0.2)] block rounded-sm"></span> <span>Error Prone</span></div>
+                        </div>
+                    </div>
+                    
+                    <div id="analytics-heatmap" class="keyboard-container glass-panel">
+                        <!-- Numbers Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">1</div>
+                            <div class="keycap">2</div>
+                            <div class="keycap">3</div>
+                            <div class="keycap">4</div>
+                            <div class="keycap">5</div>
+                            <div class="keycap">6</div>
+                            <div class="keycap">7</div>
+                            <div class="keycap">8</div>
+                            <div class="keycap">9</div>
+                            <div class="keycap">0</div>
+                        </div>
+                        <!-- Top Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">Q</div>
+                            <div class="keycap">W</div>
+                            <div class="keycap">E</div>
+                            <div class="keycap">R</div>
+                            <div class="keycap">T</div>
+                            <div class="keycap">Y</div>
+                            <div class="keycap">U</div>
+                            <div class="keycap">I</div>
+                            <div class="keycap">O</div>
+                            <div class="keycap">P</div>
+                        </div>
+                        <!-- Home Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">A</div>
+                            <div class="keycap">S</div>
+                            <div class="keycap">D</div>
+                            <div class="keycap">F</div>
+                            <div class="keycap">G</div>
+                            <div class="keycap">H</div>
+                            <div class="keycap">J</div>
+                            <div class="keycap">K</div>
+                            <div class="keycap">L</div>
+                            <div class="keycap">;</div>
+                        </div>
+                        <!-- Bottom Row -->
+                        <div class="keyboard-row">
+                            <div class="keycap">Z</div>
+                            <div class="keycap">X</div>
+                            <div class="keycap">C</div>
+                            <div class="keycap">V</div>
+                            <div class="keycap">B</div>
+                            <div class="keycap">N</div>
+                            <div class="keycap">M</div>
+                            <div class="keycap">,</div>
+                            <div class="keycap">.</div>
+                            <div class="keycap">/</div>
+                        </div>
+                        <!-- Spacebar -->
+                        <div class="keyboard-row">
+                            <div class="keycap key-width-space">SPACE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SETTINGS VIEW -->
+        <section id="settings-view" class="view-panel">
+            <div class="max-w-[700px] mx-auto flex flex-col gap-6">
+                <div class="glass-panel p-8 flex flex-col gap-6">
+                    <h2 class="text-lg font-bold text-white border-b border-outline-variant pb-2 uppercase tracking-wider">System Settings</h2>
+                    
+                    <!-- Keystroke Sound Toggle -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-white">Audio Feedback</span>
+                            <span class="text-xs text-on-surface-variant">Play mechanical switch click sound on keypress.</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input id="sound-toggle" type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#131313] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+                        </label>
+                    </div>
+
+                    <!-- Switch Type -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-white">Mechanical Switch Profile</span>
+                            <span class="text-xs text-on-surface-variant">Select switch click sound profile (Blue tactile, Brown bump, Red linear).</span>
+                        </div>
+                        <select id="switch-select" class="bg-surface-dim border border-outline-variant text-white text-sm rounded focus:ring-primary-fixed focus:border-primary-fixed p-2.5 outline-none">
+                            <option value="blue">Cherry MX Blue (Tactile)</option>
+                            <option value="brown">Cherry MX Brown (Gentle)</option>
+                            <option value="red">Cherry MX Red (Silent)</option>
+                        </select>
+                    </div>
+
+                    <!-- Duration Selection -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-white">Session Duration</span>
+                            <span class="text-xs text-on-surface-variant">Time limit for typing practice in WPM Arena.</span>
+                        </div>
+                        <select id="duration-select" class="bg-surface-dim border border-outline-variant text-white text-sm rounded focus:ring-primary-fixed focus:border-primary-fixed p-2.5 outline-none">
+                            <option value="15">15 Seconds</option>
+                            <option value="30">30 Seconds</option>
+                            <option value="60">60 Seconds</option>
+                        </select>
+                    </div>
+
+                    <!-- Include Punctuation -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-white">Include Punctuation</span>
+                            <span class="text-xs text-on-surface-variant">Inject commas and periods in generated practice passages.</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input id="punctuation-toggle" type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#131313] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+                        </label>
+                    </div>
+
+                    <!-- Include Numbers -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-white">Include Numbers</span>
+                            <span class="text-xs text-on-surface-variant">Inject random digits into practice tests.</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input id="numbers-toggle" type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#131313] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+                        </label>
+                    </div>
+
+                    <!-- Reset Telemetry -->
+                    <div class="flex justify-between items-center pt-4 border-t border-outline-variant">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-error">Clear Local Telemetry</span>
+                            <span class="text-xs text-on-surface-variant">Wipe all practice logs, speed graphs, and key error maps.</span>
+                        </div>
+                        <button id="clear-data-btn" class="btn-primary border-error hover:bg-error hover:text-black">
+                            Clear Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-outline-variant bg-[#131313]/90 mt-auto">
+        <div class="flex flex-col sm:flex-row justify-between items-center max-w-[1100px] mx-auto px-6 py-6 gap-4">
+            <div class="text-xs text-on-surface-variant uppercase tracking-wider font-mono">
+                &copy; 2026 FLOWTYPE. KINETIC PRECISION &amp; HIGH WPM.
+            </div>
+            <div class="flex gap-6 text-xs font-mono uppercase">
+                <span class="text-on-surface-variant">Switch Click: Synthetic WebAudio</span>
+                <span class="text-on-surface-variant">Zero Virtual DOM Delay</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Engine -->
+    <script src="app.js"></script>
+</body>
+</html>
